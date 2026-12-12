@@ -17,7 +17,7 @@
 
 This is an attempt to make an R project template, that is not an R package, and that uses some of the recent tools that have been created in the R ecosystem. The template is inspired by the [python-project-template](https://github.com/gemmadanks/python-project-template/) by Gemma Danks.
 
-The project features uvr for project/package management and R version installation, jarl for linting, air for formatting, ry for static type checking, justfile, testthat testing, a Quarto documentation site, .editorconfig, .devcontainer, GitHub Actions CI, and automated semantic releases.
+The project features uvr for project/package management and R version installation (with [rig proj](https://rig.r-lib.org/reference/proj.html) as a drop-in alternative), jarl for linting, air for formatting, ry for static type checking, justfile, testthat testing, a Quarto documentation site, .editorconfig, .devcontainer, GitHub Actions CI, and automated semantic releases.
 
 While the template can help you start writing code immediately without having to spend time deciding what tools or conventions to use, the tools and conventions that it introduces are not the *default*
 way of doing things in the R world, and there is a question mark if they get adopted in the future or not.
@@ -32,6 +32,7 @@ way of doing things in the R world, and there is a question mark if they get ado
 1. 🏡 Customise the repository
     1. Rename your package directory `cd src; mv package_name my_package`
     1. Update [uvr.toml](https://github.com/novica/r-project-template/blob/main/uvr.toml) with your package name, author, and description, and preferred repository.
+    1. Update the package name in [rproj.toml](https://github.com/novica/r-project-template/blob/main/rproj.toml) too, or, if you will only use one tool, delete the other tool's files (see [Using rig instead of uvr](#using-rig-instead-of-uvr)).
     1. Update all references to package_name in:
         - [scripts/](https://github.com/novica/r-project-template/tree/main/scripts) (`run-tests.R`, `gen-rd.R`)
         - [docs/](https://github.com/novica/r-project-template/tree/main/docs) (`_quarto.yml`)
@@ -49,7 +50,7 @@ way of doing things in the R world, and there is a question mark if they get ado
 
 - Modular project directory structure using [box](https://klmr.me/box/articles/box.html).
 - README template with badges.
-- Packaging, dependency management, and R version installation via [uvr](https://github.com/nbafrank/uvr): [uvr.toml](https://github.com/novica/r-project-template/blob/main/uvr.toml).
+- Packaging, dependency management, and R version installation via [uvr](https://github.com/nbafrank/uvr): [uvr.toml](https://github.com/novica/r-project-template/blob/main/uvr.toml), or via [rig proj](https://rig.r-lib.org/reference/proj.html): [rproj.toml](https://github.com/novica/r-project-template/blob/main/rproj.toml).
 - Linting via [Jarl](https://jarl.etiennebacher.com/).
 - Formatting via [Air](https://posit-dev.github.io/air/).
 - Static type and scope checking via [ry](https://github.com/sims1253/ry).
@@ -115,14 +116,56 @@ No — `uvr` only installs R itself and syncs `.uvr/library`; `.Rprofile` then w
 needed. Reach for `uvr` again only when dependencies change (`uvr sync`/`uvr update`) or for headless script
 execution (`uvr run <script>.R`, used by `just test`/CI, since it also finds the right R binary).
 
+### Using rig instead of uvr
+
+The template also carries a [rig proj](https://rig.r-lib.org/reference/proj.html) setup: `rproj.toml` and
+`rproj.lock` list the same packages as `uvr.toml` and `uvr.lock` (see
+[ADR-008](https://github.com/novica/r-project-template/blob/main/docs/architecture/adr/008-support-rig-proj-alongside-uvr.md)). uvr stays the default, and CI and the
+devcontainer use it.
+
+1. [Install rig](https://github.com/r-lib/rig). Some distros package it as `r-rig`; the
+   `justfile` finds either name. rig defaults to admin mode, which installs R system-wide with sudo; to
+   install R into your home directory instead, run `rig config set mode user` once, or set `RIG_MODE=user`.
+1. Set `R_TOOL=rig` (e.g. in your shell profile) so the `just` recipes use rig, then run `just install`
+   (`rig proj sync`). This installs the R version `rproj.toml` pins and the packages into `.rvenv/lib`.
+1. `rig proj sync` also writes `.Renviron` and `.rvenvlib/` (both gitignored). From then on, plain R sessions
+   started in the project root use `.rvenv/lib` instead of `.uvr/library`. To go back to uvr, delete them.
+1. Add packages with `just add <pkg>` or `just add-dev <pkg>`, which update both tools' manifests and lockfiles.
+   With rig installed, a prek hook checks that `rproj.lock` is up to date.
+
+To run your own project's CI with rig, replace the uvr steps in
+[ci.yml](https://github.com/novica/r-project-template/blob/main/.github/workflows/ci.yml) (and the R setup in
+[generate-docs.yml](https://github.com/novica/r-project-template/blob/main/.github/workflows/generate-docs.yml))
+with:
+
+```yaml
+      - name: Install rig
+        run: curl -fsSL https://github.com/r-lib/rig/releases/download/latest/rig-linux-x86_64-latest.tar.gz | sudo tar xz -C /usr/local
+
+      - name: Install R and sync project (fails if rproj.lock is out of date)
+        run: rig proj sync --locked
+
+      # ... format, lint and type check steps unchanged ...
+
+      - name: Run tests with testthat
+        run: rig run scripts/run-tests.R
+```
+
+If you settle on one tool, delete the other's files: `uvr.toml`, `uvr.lock`, `.r-version` and the `.Rprofile`
+block for uvr; `rproj.toml`, `rproj.lock` and the rig block in `.gitignore` for rig. Then drop the `R_TOOL`
+switch and the other tool's commands from the `justfile`, `.pre-commit-config.yaml` and
+`release-please-config.json`.
+
 ## 🧪 Common Tasks
 
 Several common tasks have been added as recipes to a [justfile](https://github.com/novica/r-project-template/blob/main/justfile) in the root of the repository:
 
 ```bash
     default             # Default recipe (shown when running plain `just`)
-    install             # Install R (via uvr) and dependencies (uvr sync)
-    update              # Upgrade packages to the latest versions available (uvr update)
+    install             # Install R and dependencies (uvr sync, or rig proj sync with R_TOOL=rig)
+    update              # Upgrade packages to the latest versions available (uvr update, or rig with R_TOOL=rig)
+    add <pkgs>          # Add runtime dependencies to both uvr.toml and rproj.toml
+    add-dev <pkgs>      # Add dev-only dependencies to both uvr.toml and rproj.toml
     lint                # Lint (Jarl check)
     format              # Format (Air format)
     typecheck           # Static type/scope check (ry)
@@ -141,7 +184,7 @@ Several common tasks have been added as recipes to a [justfile](https://github.c
 Managed by release-please: [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/) drive [semantic versioning](https://semver.org/) and an autogenerated `NEWS.md`.
 
 - Configuration: [release-please-config.json](https://github.com/novica/r-project-template/blob/main/release-please-config.json)
-- Version source: [uvr.toml](https://github.com/novica/r-project-template/blob/main/uvr.toml)
+- Version source: [uvr.toml](https://github.com/novica/r-project-template/blob/main/uvr.toml) and [rproj.toml](https://github.com/novica/r-project-template/blob/main/rproj.toml)
 
 ## 📂 Project Structure
 
@@ -184,6 +227,8 @@ Managed by release-please: [conventional commits](https://www.conventionalcommit
 ├── uvr.lock                       # Locked dependency versions (uvr)
 ├── .r-version                     # Pinned exact R version (uvr)
 ├── .Rprofile                      # Adds .uvr/library to .libPaths() in interactive sessions (uvr)
+├── rproj.toml                     # Project metadata + dependencies (rig proj alternative)
+├── rproj.lock                     # Locked dependency versions for all platforms (rig proj)
 ├── air.toml                       # Formatter configuration (air)
 ├── jarl.toml                      # Linter configuration (jarl)
 ├── ry.toml                        # Static checker configuration (ry)

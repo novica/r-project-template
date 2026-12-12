@@ -4,3 +4,17 @@ docs/reference/
 docs/html/
 docs/_readme.md
 /.uvr/library/
+
+# rig rvenv start
+# rig: commit rproj.lock: yes
+# Everything in .rvenv is machine-specific output of `rig proj sync`; it can
+# be deleted and rebuilt at any time.
+/.rvenv/
+# Project environment variables that must not be committed, e.g. secrets.
+/.Renviron.rig
+# rig rvenv end
+
+# rig's hooks into interactive R sessions are written by `rig proj sync` and not
+# committed: when present they take over from uvr's .Rprofile block (see ADR-008)
+/.Renviron
+/.rvenvlib/

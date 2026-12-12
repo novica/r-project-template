@@ -16,10 +16,11 @@ Use `just <recipe>` (see `justfile`); run `just` alone to list recipes.
 ```bash
 just install      # uvr r install $(cat .r-version) && uvr sync — installs R itself + deps into .uvr/library
 just update       # uvr update — bump deps to latest allowed versions
+just add <pkg>    # uvr add + rig proj add — keeps uvr.toml and rproj.toml in step (add-dev for dev deps)
 just lint          # jarl check .
 just format        # air format --check .   (drop --check to auto-fix; uses r-air if that's the installed name)
 just typecheck     # ry check .
-just test          # uvr run scripts/run-tests.R
+just test          # uvr run scripts/run-tests.R (R_TOOL=rig: rig run; also applies to install/update/docs-build)
 just docs-build     # uvr run scripts/gen-rd.R + rd2qmd generate docs/reference/*.md, then `quarto render docs/` builds docs/html
 just pre-commit-install   # one-time: installs pre-commit + pre-push + commit-msg hooks via prek
 just pre-commit           # prek run --all-files --hook-stage pre-push
@@ -76,7 +77,8 @@ significant change (new tool, new convention, reversing a prior decision) should
 proposing changes that touch already-decided territory (e.g. `box` vs packages, `uvr` vs `rv`/`renv`/`packrat`).
 Note: ADR-002 covers running Git hooks via `prek`, a dependency-free Rust binary. ADR-004 covers the `docs/`
 site structure. ADR-006 covers `uvr` vs `rv` (superseding ADR-003) for R dependency management. ADR-007 covers
-adding `ry` and running air/jarl/ry at `latest` via local `system` hooks (no pinned `rev`s).
+adding `ry` and running air/jarl/ry at `latest` via local `system` hooks (no pinned `rev`s). ADR-008 covers
+supporting `rig proj` alongside uvr.
 
 **`ry` does not understand `box::use()`.** Box-imported names are unbound to ry. Bare calls to attached names
 (`say_hello("x")`) pass only because ry does not flag unknown calls. Everything else gives a false RY010: module
@@ -97,7 +99,16 @@ deps in `[dependencies]`. `rd2qmd` (used by `docs-build`), `air`, `jarl`, `ry`, 
 `.pre-commit-config.yaml`) are standalone Rust binaries installed outside uvr — no Python/uv install required. The
 air/jarl/ry hooks are `language: system`, so those binaries must be on `PATH`.
 
-**Releases** are automated via `release-please` (conventional commits → version bump in `uvr.toml`, `NEWS.md`,
+**`rig proj` is a supported alternative to uvr (ADR-008).** `rproj.toml`/`rproj.lock` list the same packages
+as `uvr.toml`/`uvr.lock`; change dependencies with `just add`/`just add-dev` (or both tools' `remove`) so the two
+stay in step, and keep `.r-version` and `rproj.toml`'s `r-versions` on the same R version. uvr stays the default:
+CI and the devcontainer use uvr only, and `R_TOOL=rig` switches the `just` recipes. A local prek hook runs
+`rig proj lock --check` when rig is installed (some distros name it `r-rig`). Don't commit rig's `.Renviron` or
+`.rvenvlib/` (gitignored, written by `rig proj sync`): when present, rig's `rvenv` package loads after uvr's
+`.Rprofile` block and replaces the library path, so plain R sessions use `.rvenv/lib` instead of `.uvr/library`
+(`uvr run`/`rig run` each use their own library regardless).
+
+**Releases** are automated via `release-please` (conventional commits → version bump in `uvr.toml`, `rproj.toml`, `NEWS.md`,
 `.release-please-manifest.json`). Commit messages must follow Conventional Commits (enforced by a commit-msg
 pre-commit hook) — this directly drives versioning, not just changelog style.
 
