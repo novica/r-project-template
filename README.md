@@ -65,6 +65,7 @@ way of doing things in the R world, and there is a question mark if they get ado
   - ADR to explain the rationale for using ADRs: [docs/architecture/adr/001-use-architectural-decision-records.md](https://github.com/novica/r-project-template/blob/main/docs/architecture/adr/001-use-architectural-decision-records.md).
 - [Dependabot](https://docs.github.com/en/code-security/dependabot) weekly updates for GitHub Actions: [.github/dependabot.yml](https://github.com/novica/r-project-template/blob/main/.github/dependabot.yml).
 - Release automation via GitHub action from [release-please](https://github.com/googleapis/release-please): [release-please-config.json](https://github.com/novica/r-project-template/blob/main/release-please-config.json).
+- PR title check so every squash commit is a valid Conventional Commit for release-please: [.github/workflows/pr-title.yml](https://github.com/novica/r-project-template/blob/main/.github/workflows/pr-title.yml).
 - Citation metadata, automatically updated for each new release: [CITATION.cff](https://github.com/novica/r-project-template/blob/main/CITATION.cff).
 - [EditorConfig](https://editorconfig.org/) configuration for consistent coding style across editors: [.editorconfig](https://github.com/novica/r-project-template/blob/main/.editorconfig).
 
@@ -214,6 +215,7 @@ Managed by release-please: [conventional commits](https://www.conventionalcommit
 │   ├── workflows/
 │   │   ├── ci.yml                # Lint / test / build
 │   │   ├── generate-docs.yml     # Generate and deploy docs
+│   │   ├── pr-title.yml          # Conventional Commit PR titles
 │   │   ├── release-please.yml    # Automated releases
 │   │   └── update-citaton-date-released.yml     # Update date-released in CITATION.cff on new release
 │   ├── ISSUE_TEMPLATE/            # Bug report and feature request templates
