@@ -1,10 +1,8 @@
 # ry static checker configuration — see https://github.com/sims1253/ry/blob/main/docs/configuration.md
 #
-# ry does not resolve `box::use()` imports (see ADR-007). It reports RY010 (unbound-variable) for a
-# box module object (`box::use(./hello)` then `hello$say_hello()`) and for an attached name used as a
-# value (`lapply(x, say_hello)`); bare calls to attached names (`say_hello("x")`) pass. Package imports
-# are not tied to their package: `box::use(dplyr[filter])` is checked as `stats::filter`, so data-masked
-# columns report RY010 too. Suppress inline with `# ry: ignore[RY010]`, or list such names here:
+# ry resolves `box::use()` imports (checked with ry 0.15.1, see ADR-007). It does not report a
+# misspelled package import (`box::use(dplyr[filtr])`) or a missing module file. If ry reports a false
+# RY010 (unbound-variable), suppress it inline with `# ry: ignore[RY010]`, or list such names here:
 globals = []
 
 exclude = ["docs/html"]

@@ -73,9 +73,9 @@ way of doing things in the R world, and there is a question mark if they get ado
 - Test coverage cannot be registered with codecov because it seems the R package `covr` does not work in this type of project structure.
 - `pkgdown` cannot be used for documentation for the same reason as above.
 - `devtools::check()` does not work because it expects a package structure with a `DESCRIPTION` file and an `R/` directory for source code, which this template does not have.
-- `ry` does not resolve `box::use()` imports. Referencing a box-imported module or name (`hello$say_hello()`,
-  `lapply(x, say_hello)`) reports a false RY010 (unbound variable), and `box::use(dplyr[filter])` is treated as
-  `stats::filter`. Suppress with `# ry: ignore[RY010]` or list the names under `globals` in
+- `ry` resolves `box::use()` imports, but does not report a misspelled package import (`box::use(dplyr[filtr])`)
+  or a missing module file (`box::use(./nomodule)`). Reported upstream in [sims1253/ry#1063](https://github.com/sims1253/ry/issues/1063). Suppress any false RY010 (unbound variable) with
+  `# ry: ignore[RY010]` or list the names under `globals` in
   [ry.toml](https://github.com/novica/r-project-template/blob/main/ry.toml).
 
 ## 📦 Installation
