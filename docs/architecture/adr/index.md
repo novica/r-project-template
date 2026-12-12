@@ -9,3 +9,4 @@
 | [ADR-005: Generate API reference with box + rd2qmd instead of quartify](005-generate-api-reference-with-box-and-rd2qmd.md) | 🟢 Accepted | Use box's own internal doc parser + rd2qmd for the API reference, replacing quartify |
 | [ADR-006: Migrate R dependency management from rv to uvr](006-migrate-from-rv-to-uvr.md) | 🟢 Accepted | Use uvr, which also installs R itself and supports dev-dependencies, replacing rv |
 | [ADR-007: Add ry static checker and track latest tool versions](007-add-ry-static-checker.md) | 🟢 Accepted | Add ry for type/scope checking; run air, jarl and ry at their latest versions via local system hooks |
+| [ADR-008: Support rig proj alongside uvr](008-support-rig-proj-alongside-uvr.md) | 🟢 Accepted | Commit manifests and lockfiles for both uvr and rig proj; uvr stays the default and runs CI, `R_TOOL=rig` switches the `just` recipes |

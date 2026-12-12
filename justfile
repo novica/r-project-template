@@ -1,8 +1,8 @@
 # -----------------------------------------------------------------------------
 # R Project Template — Justfile
 # -----------------------------------------------------------------------------
-# Common developer commands for uvr-based projects.
-# Run `just <command>` (e.g., `just test`).
+# Common developer commands. uvr is the default; set R_TOOL=rig to use rig proj
+# instead (see ADR-008). Run `just <command>` (e.g., `just test`).
 # -----------------------------------------------------------------------------
 
 # Always use bash for consistency across OSes
@@ -11,18 +11,48 @@ set shell := ["bash", "-cu"]
 # Upstream binary is `air`; some distros (e.g. Arch) package it as `r-air`
 air := `command -v air || command -v r-air || echo air`
 
+# Upstream binary is `rig`; some distros (e.g. Arch) package it as `r-rig`
+rig := `command -v rig || command -v r-rig || echo rig`
+
+# Project manager: `uvr` (default) or `rig`
+tool := env("R_TOOL", "uvr")
+run := if tool == "rig" { rig + " run" } else { "uvr run" }
+
 # Default recipe (shown when running plain `just`)
 default:
     @just --list
 
-# Install dependencies (installs R via uvr if needed, then syncs packages)
+# Install R if needed, then sync packages, with the tool R_TOOL names
 install:
-    uvr r install $(cat .r-version)
-    uvr sync
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ "{{tool}}" = rig ]; then
+        {{rig}} proj sync
+    else
+        uvr r install "$(cat .r-version)"
+        uvr sync
+    fi
 
-# Upgrade packages to the latest versions available
+# Upgrade packages to the latest versions available, with the tool R_TOOL names
 update:
-    uvr update
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ "{{tool}}" = rig ]; then
+        {{rig}} proj lock --upgrade
+        {{rig}} proj sync
+    else
+        uvr update
+    fi
+
+# Add runtime dependencies to both uvr.toml and rproj.toml
+add +pkgs:
+    uvr add {{pkgs}}
+    {{rig}} proj add {{pkgs}}
+
+# Add dev-only dependencies to both uvr.toml and rproj.toml
+add-dev +pkgs:
+    uvr add --dev {{pkgs}}
+    {{rig}} proj add --dev {{pkgs}}
 
 # Lint (Jarl check)
 lint:
@@ -38,11 +68,11 @@ typecheck:
 
 # Run testthat
 test:
-    uvr run scripts/run-tests.R
+    {{run}} scripts/run-tests.R
 
 # Build docs (box's own doc parser generates .Rd, rd2qmd converts, Quarto renders the docs/ website)
 docs-build:
-    uvr run scripts/gen-rd.R
+    {{run}} scripts/gen-rd.R
     rm -rf docs/reference && mkdir -p docs/reference
     rd2qmd convert man/ -f md -o docs/reference/
     rm -rf man

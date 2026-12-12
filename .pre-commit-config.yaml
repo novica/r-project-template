@@ -27,6 +27,15 @@ repos:
         language: system
         types_or: [r]
         pass_filenames: false
+      - id: rproj-lock-check
+        name: rig proj lock --check
+        # CI covers uvr only (see ADR-008); this catches a stale rproj.lock locally.
+        # Skipped when rig isn't installed. Upstream binary is `rig`; some distros
+        # (e.g. Arch) package it as `r-rig`
+        entry: bash -c 'r=$(command -v rig || command -v r-rig) || exit 0; exec "$r" proj lock --check'
+        language: system
+        files: ^rproj\.(toml|lock)$
+        pass_filenames: false
 
 # --- Basic hygiene ---
   - repo: https://github.com/pre-commit/pre-commit-hooks
