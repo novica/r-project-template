@@ -1,3 +1,15 @@
+## [0.7.0](https://github.com/novica/r-project-template/compare/package_name-v0.6.1...package_name-v0.7.0) (2026-12-12)
+
+
+### Features
+
+* support rig proj alongside uvr ([#45](https://github.com/novica/r-project-template/issues/45)) ([34f31e3](https://github.com/novica/r-project-template/commit/34f31e36bb0cc0fd191d266087452604588465ca))
+
+
+### Documentation
+
+* update ry box limitations for ry 0.15.1 ([#47](https://github.com/novica/r-project-template/issues/47)) ([ee612b6](https://github.com/novica/r-project-template/commit/ee612b656584862e32669474514c7b6759116ac7))
+
 ## [0.6.1](https://github.com/novica/r-project-template/compare/package_name-v0.6.0...package_name-v0.6.1) (2026-09-24)
 
 
