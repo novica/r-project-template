@@ -8,7 +8,7 @@ tags:
 | ---| ---|
 | **Status** |  🟢 Accepted |
 | **Created**  | 2026-09-24 |
-| **Last Updated**  | 2026-09-24 |
+| **Last Updated**  | 2026-12-12 |
 | **Deciders** | Novica Nakov |
 
 ---
@@ -25,6 +25,12 @@ rules in most versions.
 We checked ry 0.11.0 against this repo: it reported no findings on the current code. On a probe module with bugs
 planted in it, ry caught all three: RY040 (character + integer arithmetic), RY010 (unbound variable) and RY060
 (misspelled column, listing the real ones).
+
+> **Update 2026-12-12 (ry 0.15.1):** ry now resolves `box::use()`. The three false positives below are gone, and
+> importing or `$`-accessing a name a local module doesn't export reports RY118. Still not reported: a misspelled
+> package import (`box::use(dplyr[filtr])`), a missing module file (`box::use(./nomodule)`), and calls to unknown
+> functions (`helo("x")`); the first two are reported upstream in
+> [sims1253/ry#1063](https://github.com/sims1253/ry/issues/1063). The text below records what we observed with ry 0.11.0.
 
 **ry does not understand `box::use()`.** It resolves names only via `library()`/`require()` and an R package's
 `NAMESPACE`. What we observed:
