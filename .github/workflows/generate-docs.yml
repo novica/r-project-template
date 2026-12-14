@@ -29,6 +29,8 @@ jobs:
         uses: quarto-dev/quarto-actions/setup@v2
 
       - name: Install uvr
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: curl -fsSL https://raw.githubusercontent.com/nbafrank/uvr/main/install.sh | sh
 
       - name: Install R (via uvr)
