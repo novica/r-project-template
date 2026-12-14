@@ -1,3 +1,17 @@
+## [0.8.0](https://github.com/novica/r-project-template/compare/package_name-v0.7.0...package_name-v0.8.0) (2026-12-14)
+
+
+### Features
+
+* measure test coverage with covr ([#53](https://github.com/novica/r-project-template/issues/53)) ([8640d05](https://github.com/novica/r-project-template/commit/8640d056dbb3cb6b299bd33031deb194f397bee7))
+
+
+### Documentation
+
+* drop ry from README limitations ([#51](https://github.com/novica/r-project-template/issues/51)) ([22d6e06](https://github.com/novica/r-project-template/commit/22d6e067f0e95a462b0376cf7021142dcde729a1))
+* refresh README for coverage setup ([#54](https://github.com/novica/r-project-template/issues/54)) ([7ac743e](https://github.com/novica/r-project-template/commit/7ac743e2bfb1d8191ef1ee7c47163b68fd518573))
+* update ry box limitations for ry 0.16.0 ([#49](https://github.com/novica/r-project-template/issues/49)) ([60569e9](https://github.com/novica/r-project-template/commit/60569e9c465449c192db481cd974127b02f32e72))
+
 ## [0.7.0](https://github.com/novica/r-project-template/compare/package_name-v0.6.1...package_name-v0.7.0) (2026-12-12)
 
 
