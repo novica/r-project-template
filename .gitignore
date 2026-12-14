@@ -4,6 +4,7 @@ docs/reference/
 docs/html/
 docs/_readme.md
 /.uvr/library/
+cobertura.xml
 
 # rig rvenv start
 # rig: commit rproj.lock: yes

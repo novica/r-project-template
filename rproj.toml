@@ -12,6 +12,7 @@ dplyr = "*"
 languageserver = "*"
 roxygen2 = "*"
 testthat = "*"
+covr = "*"
 
 [tool.rig]
 # Exact R version: `rig proj sync` installs and uses only this patch release

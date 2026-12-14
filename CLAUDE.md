@@ -20,7 +20,8 @@ just add <pkg>    # uvr add + rig proj add — keeps uvr.toml and rproj.toml in 
 just lint          # jarl check .
 just format        # air format --check .   (drop --check to auto-fix; uses r-air if that's the installed name)
 just typecheck     # ry check .
-just test          # uvr run scripts/run-tests.R (R_TOOL=rig: rig run; also applies to install/update/docs-build)
+just test          # uvr run scripts/run-tests.R (R_TOOL=rig: rig run; also applies to install/update/coverage/docs-build)
+just coverage      # uvr run scripts/coverage.R — covr coverage of src/package_name (pass `-- file.xml` for Cobertura)
 just docs-build     # uvr run scripts/gen-rd.R + rd2qmd generate docs/reference/*.md, then `quarto render docs/` builds docs/html
 just pre-commit-install   # one-time: installs pre-commit + pre-push + commit-msg hooks via prek
 just pre-commit           # prek run --all-files --hook-stage pre-push
@@ -28,8 +29,8 @@ just pre-commit           # prek run --all-files --hook-stage pre-push
 
 Run a single test file directly: `uvr run scripts/run-tests.R -- src/package_name/__tests__/test-hello.r`.
 
-CI (`.github/workflows/ci.yml`) runs, in order: `air format --check .`, `jarl check .`, `ry check .`, then the testthat suite.
-Match that order locally before pushing.
+CI (`.github/workflows/ci.yml`) runs, in order: `air format --check .`, `jarl check .`, `ry check .`, the testthat suite,
+then `scripts/coverage.R` with an upload to Codecov. Match that order locally before pushing.
 
 ## Architecture
 
@@ -56,6 +57,11 @@ uses `sys.source()` directly instead of `box::use()`.
 - `__tests__/helper-module.r` does `box::use(.. / hello[...])` to pull the parent module's exports into scope
   for the tests — add an equivalent `box::use()` line here when testing a new sibling module.
 - New test files follow the `test-<module>.r` naming convention testthat expects.
+- Coverage (`scripts/coverage.R`, ADR-009) uses `covr::file_coverage()`: its source file is generated, one
+  `box::use(package_name/<module>)` per `src/package_name/*.r` (minus `__init__.r`), so a new module is covered
+  without changes. covr instruments functions of box module objects it finds there, and the tests run through
+  `testthat::test_dir()`. Passing `__tests__/__init__.r` or `helper-module.r` to covr directly fails (`box::export()`
+  outside a module; `..` resolved from the calling script's directory).
 
 **`docs/` is a single hand-authored Quarto website** (`docs/_quarto.yml`, see ADR-004) that combines the root
 README (`docs/index.qmd` includes it via `{{< include _readme.md >}}`), the architecture/ADR markdown
@@ -78,7 +84,7 @@ proposing changes that touch already-decided territory (e.g. `box` vs packages, 
 Note: ADR-002 covers running Git hooks via `prek`, a dependency-free Rust binary. ADR-004 covers the `docs/`
 site structure. ADR-006 covers `uvr` vs `rv` (superseding ADR-003) for R dependency management. ADR-007 covers
 adding `ry` and running air/jarl/ry at `latest` via local `system` hooks (no pinned `rev`s). ADR-008 covers
-supporting `rig proj` alongside uvr.
+supporting `rig proj` alongside uvr. ADR-009 covers measuring test coverage with covr.
 
 **`ry` resolves `box::use()` (checked with ry 0.16.0).** Module objects (`hello$say_hello()`),
 attached names used as values (`lapply(x, say_hello)`) and data-masked columns after a box package import

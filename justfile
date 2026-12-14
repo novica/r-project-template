@@ -70,6 +70,10 @@ typecheck:
 test:
     {{run}} scripts/run-tests.R
 
+# Measure test coverage (covr)
+coverage:
+    {{run}} scripts/coverage.R
+
 # Build docs (box's own doc parser generates .Rd, rd2qmd converts, Quarto renders the docs/ website)
 docs-build:
     {{run}} scripts/gen-rd.R

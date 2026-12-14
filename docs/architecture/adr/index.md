@@ -10,3 +10,4 @@
 | [ADR-006: Migrate R dependency management from rv to uvr](006-migrate-from-rv-to-uvr.md) | 🟢 Accepted | Use uvr, which also installs R itself and supports dev-dependencies, replacing rv |
 | [ADR-007: Add ry static checker and track latest tool versions](007-add-ry-static-checker.md) | 🟢 Accepted | Add ry for type/scope checking; run air, jarl and ry at their latest versions via local system hooks |
 | [ADR-008: Support rig proj alongside uvr](008-support-rig-proj-alongside-uvr.md) | 🟢 Accepted | Commit manifests and lockfiles for both uvr and rig proj; uvr stays the default and runs CI, `R_TOOL=rig` switches the `just` recipes |
+| [ADR-009: Measure test coverage with covr](009-measure-test-coverage-with-covr.md) | 🟢 Accepted | Run covr's `file_coverage()` on the box modules through the testthat suite, and upload a Cobertura report to Codecov from CI |

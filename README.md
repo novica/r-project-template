@@ -4,6 +4,7 @@
 [![CI](https://github.com/novica/r-project-template/actions/workflows/ci.yml/badge.svg)](https://github.com/novica/r-project-template/actions/workflows/ci.yml)
 [![release](https://github.com/novica/r-project-template/actions/workflows/release-please.yml/badge.svg)](https://github.com/novica/r-project-template/actions/workflows/release-please.yml)
 [![docs](https://github.com/novica/r-project-template/actions/workflows/generate-docs.yml/badge.svg)](https://github.com/novica/r-project-template/actions/workflows/generate-docs.yml)
+[![codecov](https://codecov.io/gh/novica/r-project-template/graph/badge.svg)](https://codecov.io/gh/novica/r-project-template)
 [![Dependabot](https://img.shields.io/github/issues-search?query=repo%3Anovica%2Fr-project-template%20is%3Apr%20author%3Aapp%2Fdependabot%20is%3Aopen&label=Dependabot%20PRs)](https://github.com/novica/r-project-template/issues?q=is%3Apr%20is%3Aopen%20author%3Aapp%2Fdependabot)
 [![air](https://img.shields.io/badge/-air-000000?logo=r&logoColor=white&labelColor=276DC3)](https://github.com/posit-dev/air/)
 [![box](https://img.shields.io/badge/-box-000000?logo=r&logoColor=white&labelColor=276DC3)](https://github.com/klmr/box)
@@ -17,7 +18,7 @@
 
 This is an attempt to make an R project template, that is not an R package, and that uses some of the recent tools that have been created in the R ecosystem. The template is inspired by the [python-project-template](https://github.com/gemmadanks/python-project-template/) by Gemma Danks.
 
-The project features uvr for project/package management and R version installation (with [rig proj](https://rig.r-lib.org/reference/proj.html) as a drop-in alternative), jarl for linting, air for formatting, ry for static type checking, justfile, testthat testing, a Quarto documentation site, .editorconfig, .devcontainer, GitHub Actions CI, and automated semantic releases.
+The project features uvr for project/package management and R version installation (with [rig proj](https://rig.r-lib.org/reference/proj.html) as a drop-in alternative), jarl for linting, air for formatting, ry for static type checking, justfile, testthat testing with covr coverage, a Quarto documentation site, .editorconfig, .devcontainer, GitHub Actions CI, and automated semantic releases.
 
 While the template can help you start writing code immediately without having to spend time deciding what tools or conventions to use, the tools and conventions that it introduces are not the *default*
 way of doing things in the R world, and there is a question mark if they get adopted in the future or not.
@@ -55,6 +56,7 @@ way of doing things in the R world, and there is a question mark if they get ado
 - Formatting via [Air](https://posit-dev.github.io/air/).
 - Static type and scope checking via [ry](https://github.com/sims1253/ry).
 - Testing framework using [testthat](https://testthat.r-lib.org/).
+- Test coverage of the box modules via [covr](https://covr.r-lib.org/), uploaded to [Codecov](https://about.codecov.io/) from CI: [scripts/coverage.R](https://github.com/novica/r-project-template/blob/main/scripts/coverage.R).
 - [Git hooks](https://github.com/novica/r-project-template/blob/main/.pre-commit-config.yaml) via [prek](https://prek.j178.dev/) (formatting, linting and static checking).
 - Editor setup for VS Code / Positron: recommended extensions for air, jarl, ry and Quarto ([.vscode/extensions.json](https://github.com/novica/r-project-template/blob/main/.vscode/extensions.json)), format on save ([.vscode/settings.json](https://github.com/novica/r-project-template/blob/main/.vscode/settings.json)).
 - CI using [GitHub Actions](https://docs.github.com/en/actions): [.github/workflows/ci.yml](https://github.com/novica/r-project-template/blob/main/.github/workflows/ci.yml).
@@ -71,8 +73,7 @@ way of doing things in the R world, and there is a question mark if they get ado
 
 ## ‼️ Limitations
 
-- Test coverage cannot be registered with codecov because it seems the R package `covr` does not work in this type of project structure.
-- `pkgdown` cannot be used for documentation for the same reason as above.
+- `pkgdown` cannot be used for documentation because it expects an R package with a `DESCRIPTION` file, which this template does not have.
 - `devtools::check()` does not work because it expects a package structure with a `DESCRIPTION` file and an `R/` directory for source code, which this template does not have.
 
 ## 📦 Installation
@@ -167,6 +168,7 @@ Several common tasks have been added as recipes to a [justfile](https://github.c
     format              # Format (Air format)
     typecheck           # Static type/scope check (ry)
     test                # Run testthat
+    coverage            # Measure test coverage (covr)
     docs-build          # Build docs (box + rd2qmd generate reference md, Quarto renders the site)
     pre-commit-install  # Install git hooks (via prek)
     pre-commit          # Run all git hooks (via prek)
