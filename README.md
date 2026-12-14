@@ -74,10 +74,6 @@ way of doing things in the R world, and there is a question mark if they get ado
 - Test coverage cannot be registered with codecov because it seems the R package `covr` does not work in this type of project structure.
 - `pkgdown` cannot be used for documentation for the same reason as above.
 - `devtools::check()` does not work because it expects a package structure with a `DESCRIPTION` file and an `R/` directory for source code, which this template does not have.
-- `ry` resolves `box::use()` imports (checked with ry 0.16.0), including misspelled package imports and missing
-  module files, but does not report calls to unknown functions (`helo("x")`). Suppress any false RY010 (unbound variable) with
-  `# ry: ignore[RY010]` or list the names under `globals` in
-  [ry.toml](https://github.com/novica/r-project-template/blob/main/ry.toml).
 
 ## 📦 Installation
 
