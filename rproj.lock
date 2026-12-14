@@ -22,6 +22,10 @@ name = "dplyr"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "covr"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "languageserver"
 constraint = "*"
 
@@ -45,6 +49,17 @@ groups = ["dev"]
 metadata = { RemoteHash = "5c035e74fd05dfa59b03afe0d5f4c53fbf34144e175e90c53d09c6baedf5debd" }
 
 [[targets.packages]]
+package = "openssl"
+version = "3.0.0"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = ["askpass"]
+sources = ["https://p3m.dev/cran/2026-12-08/bin/macosx/sonoma-arm64/contrib/4.6/openssl_3.0.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/openssl_3.0.0-b8242d0b.tgz"
+groups = ["dev"]
+metadata = { RemoteHash = "cd701a92fde12b88fd6e331805dc5287969dbb5309fd665c199030f0091d193b" }
+
+[[targets.packages]]
 package = "stringi"
 version = "1.8.9"
 binary = true
@@ -54,6 +69,17 @@ sources = ["https://p3m.dev/cran/2026-08-05/bin/macosx/sonoma-arm64/contrib/4.6/
 target = "bin/macosx/sonoma-arm64/4.6/stringi_1.8.9-226ba057.tgz"
 groups = ["dev"]
 metadata = { RemoteHash = "427fcebd281d7ea850becce75e0807576dd394a723a814b2d487419b93275a33" }
+
+[[targets.packages]]
+package = "askpass"
+version = "1.2.1"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = ["sys"]
+sources = ["https://p3m.dev/cran/2024-10-05/bin/macosx/sonoma-arm64/contrib/4.6/askpass_1.2.1.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/askpass_1.2.1-8ea2713a.tgz"
+groups = ["dev"]
+metadata = { RemoteHash = "6c2106a74c44a748f2cea795d9686e27a0058a90debcfd8558b62b06aec0c7dd" }
 
 [[targets.packages]]
 package = "dplyr"
@@ -125,6 +151,17 @@ groups = [
 metadata = { RemoteHash = "61841e3e6edba056a88355a3f1d6698ab8d5d9cb3c05f2af0ec5a44ab516f8ee" }
 
 [[targets.packages]]
+package = "curl"
+version = "8.3.0"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-12-12/bin/macosx/sonoma-arm64/contrib/4.6/curl_8.3.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/curl_8.3.0-30d04e59.tgz"
+groups = ["dev"]
+metadata = { RemoteHash = "81121c15724458a22a9d8280a826d4924cd56593944d3c74efade76b1bcba149" }
+
+[[targets.packages]]
 package = "jsonlite"
 version = "2.0.0"
 binary = true
@@ -161,22 +198,6 @@ groups = ["dev"]
 metadata = { RemoteHash = "7b227f0627709a2073daf960ac612a0b87d03e18f7dd5c1938048ed440ef2e68" }
 
 [[targets.packages]]
-package = "waldo"
-version = "0.6.2"
-binary = true
-platform = "aarch64-apple-darwin"
-dependencies = [
-    "diffobj",
-    "cli",
-    "glue",
-    "rlang",
-]
-sources = ["https://p3m.dev/cran/2025-07-12/bin/macosx/sonoma-arm64/contrib/4.6/waldo_0.6.2.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/waldo_0.6.2-8173eaf9.tgz"
-groups = ["dev"]
-metadata = { RemoteHash = "b22a746be625eec49736d2a0a18d96c45c14d97e30e42bc81a0740f3194e07fa" }
-
-[[targets.packages]]
 package = "yaml"
 version = "2.3.12"
 binary = true
@@ -200,6 +221,22 @@ sources = ["https://p3m.dev/cran/2026-11-20/bin/macosx/sonoma-arm64/contrib/4.6/
 target = "bin/macosx/sonoma-arm64/4.6/processx_3.10.0-a2908214.tgz"
 groups = ["dev"]
 metadata = { RemoteHash = "3c032ceb1233ef7359d30590800b6a8313386ce5753fde29643e595f5a4331d0" }
+
+[[targets.packages]]
+package = "waldo"
+version = "0.6.2"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = [
+    "diffobj",
+    "cli",
+    "glue",
+    "rlang",
+]
+sources = ["https://p3m.dev/cran/2025-07-12/bin/macosx/sonoma-arm64/contrib/4.6/waldo_0.6.2.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/waldo_0.6.2-8173eaf9.tgz"
+groups = ["dev"]
+metadata = { RemoteHash = "b22a746be625eec49736d2a0a18d96c45c14d97e30e42bc81a0740f3194e07fa" }
 
 [[targets.packages]]
 package = "generics"
@@ -301,6 +338,28 @@ groups = ["dev"]
 metadata = { RemoteHash = "b0660edab0a839866a0cccd44721c54d497000fd6577a25106a33280318bf579" }
 
 [[targets.packages]]
+package = "covr"
+version = "4.1.0"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = [
+    "withr",
+    "cli",
+    "rlang",
+    "httr2",
+    "sys",
+    "curl",
+    "digest",
+    "jsonlite",
+    "rex",
+    "yaml",
+]
+sources = ["https://p3m.dev/cran/2026-12-02/bin/macosx/sonoma-arm64/contrib/4.6/covr_4.1.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/covr_4.1.0-68d6ae7f.tgz"
+groups = ["dev"]
+metadata = { RemoteHash = "5dad4764e395bb01c5eead2584ae29a138fa05286c0af5bfe95b03220da24048" }
+
+[[targets.packages]]
 package = "pkgbuild"
 version = "1.4.8"
 binary = true
@@ -396,6 +455,28 @@ groups = ["dev"]
 metadata = { RemoteHash = "e8e1d6460022a9948799602d6b95dc78fbfa318ff6f0627e95c20b7190fc612b" }
 
 [[targets.packages]]
+package = "httr2"
+version = "1.3.0"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = [
+    "openssl",
+    "glue",
+    "curl",
+    "lifecycle",
+    "withr",
+    "cli",
+    "R6",
+    "rlang",
+    "magrittr",
+    "vctrs",
+]
+sources = ["https://p3m.dev/cran/2026-07-14/bin/macosx/sonoma-arm64/contrib/4.6/httr2_1.3.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/httr2_1.3.0-6448916c.tgz"
+groups = ["dev"]
+metadata = { RemoteHash = "031990311482479da4bb910369606c73bb2b2456b8b8c1ab877ad8fbb0703c75" }
+
+[[targets.packages]]
 package = "xmlparsedata"
 version = "1.0.5"
 binary = true
@@ -405,6 +486,17 @@ sources = ["https://p3m.dev/cran/2021-03-08/bin/macosx/sonoma-arm64/contrib/4.6/
 target = "bin/macosx/sonoma-arm64/4.6/xmlparsedata_1.0.5-096b2dbc.tgz"
 groups = ["dev"]
 metadata = { RemoteHash = "766034ab5e9728609bd240c9954d23ca0cdb881a98a31b9d3e1c8767c7b7cbb0" }
+
+[[targets.packages]]
+package = "sys"
+version = "3.4.3"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = []
+sources = ["https://p3m.dev/cran/2024-10-05/bin/macosx/sonoma-arm64/contrib/4.6/sys_3.4.3.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/sys_3.4.3-0a5e210c.tgz"
+groups = ["dev"]
+metadata = { RemoteHash = "051e7332e3074db826efef9059067721864f9d70adc55bbcae3a72e5ae83913a" }
 
 [[targets.packages]]
 package = "brew"
@@ -490,15 +582,18 @@ groups = ["main"]
 metadata = { RemoteHash = "056ce154238c9b5b8d5dcbcb52e1bc51d33870ce08c8a9ca9496478bd59f4653" }
 
 [[targets.packages]]
-package = "cpp11"
-version = "0.5.5"
+package = "magrittr"
+version = "2.0.5"
 binary = true
 platform = "aarch64-apple-darwin"
 dependencies = []
-sources = ["https://p3m.dev/cran/2026-05-07/bin/macosx/sonoma-arm64/contrib/4.6/cpp11_0.5.5.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/cpp11_0.5.5-73034f81.tgz"
-groups = ["dev"]
-metadata = { RemoteHash = "72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
+sources = ["https://p3m.dev/cran/2026-04-05/bin/macosx/sonoma-arm64/contrib/4.6/magrittr_2.0.5.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/magrittr_2.0.5-0995a92c.tgz"
+groups = [
+    "dev",
+    "main",
+]
+metadata = { RemoteHash = "3f5b5b1d4e6d12807a95c50b6c88cb1d8af2c5eb5213f08bfe58f278eca2ed23" }
 
 [[targets.packages]]
 package = "vctrs"
@@ -513,22 +608,22 @@ dependencies = [
 ]
 sources = ["https://p3m.dev/cran/2026-12-11/bin/macosx/sonoma-arm64/contrib/4.6/vctrs_0.7.4.tgz"]
 target = "bin/macosx/sonoma-arm64/4.6/vctrs_0.7.4-b7bff988.tgz"
-groups = ["main"]
-metadata = { RemoteHash = "823f3c0f903b03643aef6fa1d9dcc9f4f9257a205b6c77082eb73b56a2eadea1" }
-
-[[targets.packages]]
-package = "magrittr"
-version = "2.0.5"
-binary = true
-platform = "aarch64-apple-darwin"
-dependencies = []
-sources = ["https://p3m.dev/cran/2026-04-05/bin/macosx/sonoma-arm64/contrib/4.6/magrittr_2.0.5.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/magrittr_2.0.5-0995a92c.tgz"
 groups = [
     "dev",
     "main",
 ]
-metadata = { RemoteHash = "3f5b5b1d4e6d12807a95c50b6c88cb1d8af2c5eb5213f08bfe58f278eca2ed23" }
+metadata = { RemoteHash = "823f3c0f903b03643aef6fa1d9dcc9f4f9257a205b6c77082eb73b56a2eadea1" }
+
+[[targets.packages]]
+package = "cpp11"
+version = "0.5.5"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-05-07/bin/macosx/sonoma-arm64/contrib/4.6/cpp11_0.5.5.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/cpp11_0.5.5-73034f81.tgz"
+groups = ["dev"]
+metadata = { RemoteHash = "72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
 
 [[targets.packages]]
 package = "otel"
@@ -661,6 +756,17 @@ groups = ["dev"]
 metadata = { RemoteHash = "8bf048b49b2d17077138fae758bda56bbd53278d9437f2fdeaedf979c90a13c9" }
 
 [[targets.packages]]
+package = "rex"
+version = "1.2.2"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = ["withr"]
+sources = ["https://p3m.dev/cran/2026-03-30/bin/macosx/sonoma-arm64/contrib/4.6/rex_1.2.2.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/rex_1.2.2-dc5c9e9d.tgz"
+groups = ["dev"]
+metadata = { RemoteHash = "5c6a6f9bc45507038ae528e71a7f6cd69a77c24c2fed86383a34fd5c86c2ee48" }
+
+[[targets.packages]]
 package = "R6"
 version = "2.6.1"
 binary = true
@@ -721,6 +827,10 @@ name = "dplyr"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "covr"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "languageserver"
 constraint = "*"
 
@@ -744,6 +854,18 @@ groups = ["dev"]
 metadata = { RemoteHash = "5c035e74fd05dfa59b03afe0d5f4c53fbf34144e175e90c53d09c6baedf5debd" }
 
 [[targets.packages]]
+package = "openssl"
+version = "3.0.0"
+binary = false
+platform = "source"
+dependencies = ["askpass"]
+sources = ["https://p3m.dev/cran/2026-12-08/src/contrib/openssl_3.0.0.tar.gz"]
+target = "src/openssl_3.0.0-b8242d0b.tar.gz"
+groups = ["dev"]
+system_requirements = "OpenSSL >= 1.0.2"
+metadata = { RemoteHash = "cd701a92fde12b88fd6e331805dc5287969dbb5309fd665c199030f0091d193b" }
+
+[[targets.packages]]
 package = "stringi"
 version = "1.8.9"
 binary = false
@@ -754,6 +876,17 @@ target = "src/stringi_1.8.9-226ba057.tar.gz"
 groups = ["dev"]
 system_requirements = "ICU4C (>= 61, optional)"
 metadata = { RemoteHash = "427fcebd281d7ea850becce75e0807576dd394a723a814b2d487419b93275a33" }
+
+[[targets.packages]]
+package = "askpass"
+version = "1.2.1"
+binary = false
+platform = "source"
+dependencies = ["sys"]
+sources = ["https://p3m.dev/cran/2024-10-05/src/contrib/askpass_1.2.1.tar.gz"]
+target = "src/askpass_1.2.1-8ea2713a.tar.gz"
+groups = ["dev"]
+metadata = { RemoteHash = "6c2106a74c44a748f2cea795d9686e27a0058a90debcfd8558b62b06aec0c7dd" }
 
 [[targets.packages]]
 package = "dplyr"
@@ -806,6 +939,18 @@ sources = ["https://p3m.dev/cran/2025-08-27/src/contrib/rprojroot_2.1.1.tar.gz"]
 target = "src/rprojroot_2.1.1-d6aee0a5.tar.gz"
 groups = ["dev"]
 metadata = { RemoteHash = "473989bbef45fd9cd68f68dc317b14c9f42de5cea4b55fd6ba9011f25e0517e9" }
+
+[[targets.packages]]
+package = "curl"
+version = "8.3.0"
+binary = false
+platform = "source"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-12-12/src/contrib/curl_8.3.0.tar.gz"]
+target = "src/curl_8.3.0-30d04e59.tar.gz"
+groups = ["dev"]
+system_requirements = "libcurl (>= 7.73): libcurl-devel (rpm) or libcurl4-openssl-dev (deb)"
+metadata = { RemoteHash = "81121c15724458a22a9d8280a826d4924cd56593944d3c74efade76b1bcba149" }
 
 [[targets.packages]]
 package = "lifecycle"
@@ -861,22 +1006,6 @@ groups = ["dev"]
 metadata = { RemoteHash = "7b227f0627709a2073daf960ac612a0b87d03e18f7dd5c1938048ed440ef2e68" }
 
 [[targets.packages]]
-package = "waldo"
-version = "0.6.2"
-binary = false
-platform = "source"
-dependencies = [
-    "diffobj",
-    "cli",
-    "glue",
-    "rlang",
-]
-sources = ["https://p3m.dev/cran/2025-07-12/src/contrib/waldo_0.6.2.tar.gz"]
-target = "src/waldo_0.6.2-8173eaf9.tar.gz"
-groups = ["dev"]
-metadata = { RemoteHash = "b22a746be625eec49736d2a0a18d96c45c14d97e30e42bc81a0740f3194e07fa" }
-
-[[targets.packages]]
 package = "yaml"
 version = "2.3.12"
 binary = false
@@ -900,6 +1029,22 @@ sources = ["https://p3m.dev/cran/2026-11-20/src/contrib/processx_3.10.0.tar.gz"]
 target = "src/processx_3.10.0-a2908214.tar.gz"
 groups = ["dev"]
 metadata = { RemoteHash = "3c032ceb1233ef7359d30590800b6a8313386ce5753fde29643e595f5a4331d0" }
+
+[[targets.packages]]
+package = "waldo"
+version = "0.6.2"
+binary = false
+platform = "source"
+dependencies = [
+    "diffobj",
+    "cli",
+    "glue",
+    "rlang",
+]
+sources = ["https://p3m.dev/cran/2025-07-12/src/contrib/waldo_0.6.2.tar.gz"]
+target = "src/waldo_0.6.2-8173eaf9.tar.gz"
+groups = ["dev"]
+metadata = { RemoteHash = "b22a746be625eec49736d2a0a18d96c45c14d97e30e42bc81a0740f3194e07fa" }
 
 [[targets.packages]]
 package = "generics"
@@ -1002,6 +1147,28 @@ system_requirements = "libxml2: libxml2-dev (deb), libxml2-devel (rpm)"
 metadata = { RemoteHash = "b0660edab0a839866a0cccd44721c54d497000fd6577a25106a33280318bf579" }
 
 [[targets.packages]]
+package = "covr"
+version = "4.1.0"
+binary = false
+platform = "source"
+dependencies = [
+    "withr",
+    "cli",
+    "rlang",
+    "httr2",
+    "sys",
+    "curl",
+    "digest",
+    "jsonlite",
+    "rex",
+    "yaml",
+]
+sources = ["https://p3m.dev/cran/2026-12-02/src/contrib/covr_4.1.0.tar.gz"]
+target = "src/covr_4.1.0-68d6ae7f.tar.gz"
+groups = ["dev"]
+metadata = { RemoteHash = "5dad4764e395bb01c5eead2584ae29a138fa05286c0af5bfe95b03220da24048" }
+
+[[targets.packages]]
 package = "pkgbuild"
 version = "1.4.8"
 binary = false
@@ -1098,6 +1265,28 @@ groups = ["dev"]
 metadata = { RemoteHash = "e8e1d6460022a9948799602d6b95dc78fbfa318ff6f0627e95c20b7190fc612b" }
 
 [[targets.packages]]
+package = "httr2"
+version = "1.3.0"
+binary = false
+platform = "source"
+dependencies = [
+    "openssl",
+    "glue",
+    "curl",
+    "lifecycle",
+    "withr",
+    "cli",
+    "R6",
+    "rlang",
+    "magrittr",
+    "vctrs",
+]
+sources = ["https://p3m.dev/cran/2026-07-14/src/contrib/httr2_1.3.0.tar.gz"]
+target = "src/httr2_1.3.0-6448916c.tar.gz"
+groups = ["dev"]
+metadata = { RemoteHash = "031990311482479da4bb910369606c73bb2b2456b8b8c1ab877ad8fbb0703c75" }
+
+[[targets.packages]]
 package = "xmlparsedata"
 version = "1.0.5"
 binary = false
@@ -1107,6 +1296,17 @@ sources = ["https://p3m.dev/cran/2021-03-08/src/contrib/xmlparsedata_1.0.5.tar.g
 target = "src/xmlparsedata_1.0.5-096b2dbc.tar.gz"
 groups = ["dev"]
 metadata = { RemoteHash = "766034ab5e9728609bd240c9954d23ca0cdb881a98a31b9d3e1c8767c7b7cbb0" }
+
+[[targets.packages]]
+package = "sys"
+version = "3.4.3"
+binary = false
+platform = "source"
+dependencies = []
+sources = ["https://p3m.dev/cran/2024-10-05/src/contrib/sys_3.4.3.tar.gz"]
+target = "src/sys_3.4.3-0a5e210c.tar.gz"
+groups = ["dev"]
+metadata = { RemoteHash = "051e7332e3074db826efef9059067721864f9d70adc55bbcae3a72e5ae83913a" }
 
 [[targets.packages]]
 package = "brew"
@@ -1192,15 +1392,18 @@ groups = ["main"]
 metadata = { RemoteHash = "056ce154238c9b5b8d5dcbcb52e1bc51d33870ce08c8a9ca9496478bd59f4653" }
 
 [[targets.packages]]
-package = "cpp11"
-version = "0.5.5"
+package = "magrittr"
+version = "2.0.5"
 binary = false
 platform = "source"
 dependencies = []
-sources = ["https://p3m.dev/cran/2026-05-07/src/contrib/cpp11_0.5.5.tar.gz"]
-target = "src/cpp11_0.5.5-73034f81.tar.gz"
-groups = ["dev"]
-metadata = { RemoteHash = "72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
+sources = ["https://p3m.dev/cran/2026-04-05/src/contrib/magrittr_2.0.5.tar.gz"]
+target = "src/magrittr_2.0.5-0995a92c.tar.gz"
+groups = [
+    "dev",
+    "main",
+]
+metadata = { RemoteHash = "3f5b5b1d4e6d12807a95c50b6c88cb1d8af2c5eb5213f08bfe58f278eca2ed23" }
 
 [[targets.packages]]
 package = "vctrs"
@@ -1215,22 +1418,22 @@ dependencies = [
 ]
 sources = ["https://p3m.dev/cran/2026-12-11/src/contrib/vctrs_0.7.4.tar.gz"]
 target = "src/vctrs_0.7.4-b7bff988.tar.gz"
-groups = ["main"]
-metadata = { RemoteHash = "823f3c0f903b03643aef6fa1d9dcc9f4f9257a205b6c77082eb73b56a2eadea1" }
-
-[[targets.packages]]
-package = "magrittr"
-version = "2.0.5"
-binary = false
-platform = "source"
-dependencies = []
-sources = ["https://p3m.dev/cran/2026-04-05/src/contrib/magrittr_2.0.5.tar.gz"]
-target = "src/magrittr_2.0.5-0995a92c.tar.gz"
 groups = [
     "dev",
     "main",
 ]
-metadata = { RemoteHash = "3f5b5b1d4e6d12807a95c50b6c88cb1d8af2c5eb5213f08bfe58f278eca2ed23" }
+metadata = { RemoteHash = "823f3c0f903b03643aef6fa1d9dcc9f4f9257a205b6c77082eb73b56a2eadea1" }
+
+[[targets.packages]]
+package = "cpp11"
+version = "0.5.5"
+binary = false
+platform = "source"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-05-07/src/contrib/cpp11_0.5.5.tar.gz"]
+target = "src/cpp11_0.5.5-73034f81.tar.gz"
+groups = ["dev"]
+metadata = { RemoteHash = "72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
 
 [[targets.packages]]
 package = "otel"
@@ -1363,6 +1566,17 @@ groups = ["dev"]
 metadata = { RemoteHash = "8bf048b49b2d17077138fae758bda56bbd53278d9437f2fdeaedf979c90a13c9" }
 
 [[targets.packages]]
+package = "rex"
+version = "1.2.2"
+binary = false
+platform = "source"
+dependencies = ["withr"]
+sources = ["https://p3m.dev/cran/2026-03-30/src/contrib/rex_1.2.2.tar.gz"]
+target = "src/rex_1.2.2-dc5c9e9d.tar.gz"
+groups = ["dev"]
+metadata = { RemoteHash = "5c6a6f9bc45507038ae528e71a7f6cd69a77c24c2fed86383a34fd5c86c2ee48" }
+
+[[targets.packages]]
 package = "R6"
 version = "2.6.1"
 binary = false
@@ -1424,6 +1638,10 @@ name = "dplyr"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "covr"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "languageserver"
 constraint = "*"
 
@@ -1447,6 +1665,17 @@ groups = ["dev"]
 metadata = { RemoteHash = "5c035e74fd05dfa59b03afe0d5f4c53fbf34144e175e90c53d09c6baedf5debd" }
 
 [[targets.packages]]
+package = "openssl"
+version = "3.0.0"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = ["askpass"]
+sources = ["https://p3m.dev/cran/2026-12-08/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/openssl_3.0.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/openssl_3.0.0-b8242d0b.tar.gz"
+groups = ["dev"]
+metadata = { RemoteHash = "cd701a92fde12b88fd6e331805dc5287969dbb5309fd665c199030f0091d193b" }
+
+[[targets.packages]]
 package = "stringi"
 version = "1.8.9"
 binary = true
@@ -1456,6 +1685,17 @@ sources = ["https://p3m.dev/cran/2026-08-05/bin/linux/manylinux_2_28-x86_64/4.6/
 target = "bin/linux/manylinux_2_28-x86_64/4.6/stringi_1.8.9-226ba057.tar.gz"
 groups = ["dev"]
 metadata = { RemoteHash = "427fcebd281d7ea850becce75e0807576dd394a723a814b2d487419b93275a33" }
+
+[[targets.packages]]
+package = "askpass"
+version = "1.2.1"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = ["sys"]
+sources = ["https://p3m.dev/cran/2024-10-05/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/askpass_1.2.1.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/askpass_1.2.1-8ea2713a.tar.gz"
+groups = ["dev"]
+metadata = { RemoteHash = "6c2106a74c44a748f2cea795d9686e27a0058a90debcfd8558b62b06aec0c7dd" }
 
 [[targets.packages]]
 package = "dplyr"
@@ -1527,6 +1767,17 @@ groups = [
 metadata = { RemoteHash = "61841e3e6edba056a88355a3f1d6698ab8d5d9cb3c05f2af0ec5a44ab516f8ee" }
 
 [[targets.packages]]
+package = "curl"
+version = "8.3.0"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-12-12/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/curl_8.3.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/curl_8.3.0-30d04e59.tar.gz"
+groups = ["dev"]
+metadata = { RemoteHash = "81121c15724458a22a9d8280a826d4924cd56593944d3c74efade76b1bcba149" }
+
+[[targets.packages]]
 package = "desc"
 version = "1.4.3"
 binary = true
@@ -1563,22 +1814,6 @@ groups = ["dev"]
 metadata = { RemoteHash = "7b227f0627709a2073daf960ac612a0b87d03e18f7dd5c1938048ed440ef2e68" }
 
 [[targets.packages]]
-package = "waldo"
-version = "0.6.2"
-binary = true
-platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
-dependencies = [
-    "diffobj",
-    "cli",
-    "glue",
-    "rlang",
-]
-sources = ["https://p3m.dev/cran/2025-07-12/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/waldo_0.6.2.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/waldo_0.6.2-8173eaf9.tar.gz"
-groups = ["dev"]
-metadata = { RemoteHash = "b22a746be625eec49736d2a0a18d96c45c14d97e30e42bc81a0740f3194e07fa" }
-
-[[targets.packages]]
 package = "yaml"
 version = "2.3.12"
 binary = true
@@ -1602,6 +1837,22 @@ sources = ["https://p3m.dev/cran/2026-11-20/bin/linux/manylinux_2_28-x86_64/4.6/
 target = "bin/linux/manylinux_2_28-x86_64/4.6/processx_3.10.0-a2908214.tar.gz"
 groups = ["dev"]
 metadata = { RemoteHash = "3c032ceb1233ef7359d30590800b6a8313386ce5753fde29643e595f5a4331d0" }
+
+[[targets.packages]]
+package = "waldo"
+version = "0.6.2"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = [
+    "diffobj",
+    "cli",
+    "glue",
+    "rlang",
+]
+sources = ["https://p3m.dev/cran/2025-07-12/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/waldo_0.6.2.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/waldo_0.6.2-8173eaf9.tar.gz"
+groups = ["dev"]
+metadata = { RemoteHash = "b22a746be625eec49736d2a0a18d96c45c14d97e30e42bc81a0740f3194e07fa" }
 
 [[targets.packages]]
 package = "generics"
@@ -1703,6 +1954,28 @@ groups = ["dev"]
 metadata = { RemoteHash = "b0660edab0a839866a0cccd44721c54d497000fd6577a25106a33280318bf579" }
 
 [[targets.packages]]
+package = "covr"
+version = "4.1.0"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = [
+    "withr",
+    "cli",
+    "rlang",
+    "httr2",
+    "sys",
+    "curl",
+    "digest",
+    "jsonlite",
+    "rex",
+    "yaml",
+]
+sources = ["https://p3m.dev/cran/2026-12-02/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/covr_4.1.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/covr_4.1.0-68d6ae7f.tar.gz"
+groups = ["dev"]
+metadata = { RemoteHash = "5dad4764e395bb01c5eead2584ae29a138fa05286c0af5bfe95b03220da24048" }
+
+[[targets.packages]]
 package = "pkgbuild"
 version = "1.4.8"
 binary = true
@@ -1798,6 +2071,28 @@ groups = ["dev"]
 metadata = { RemoteHash = "e8e1d6460022a9948799602d6b95dc78fbfa318ff6f0627e95c20b7190fc612b" }
 
 [[targets.packages]]
+package = "httr2"
+version = "1.3.0"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = [
+    "openssl",
+    "glue",
+    "curl",
+    "lifecycle",
+    "withr",
+    "cli",
+    "R6",
+    "rlang",
+    "magrittr",
+    "vctrs",
+]
+sources = ["https://p3m.dev/cran/2026-07-14/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/httr2_1.3.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/httr2_1.3.0-6448916c.tar.gz"
+groups = ["dev"]
+metadata = { RemoteHash = "031990311482479da4bb910369606c73bb2b2456b8b8c1ab877ad8fbb0703c75" }
+
+[[targets.packages]]
 package = "xmlparsedata"
 version = "1.0.5"
 binary = true
@@ -1807,6 +2102,17 @@ sources = ["https://p3m.dev/cran/2021-03-08/bin/linux/manylinux_2_28-x86_64/4.6/
 target = "bin/linux/manylinux_2_28-x86_64/4.6/xmlparsedata_1.0.5-096b2dbc.tar.gz"
 groups = ["dev"]
 metadata = { RemoteHash = "766034ab5e9728609bd240c9954d23ca0cdb881a98a31b9d3e1c8767c7b7cbb0" }
+
+[[targets.packages]]
+package = "sys"
+version = "3.4.3"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = []
+sources = ["https://p3m.dev/cran/2024-10-05/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/sys_3.4.3.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/sys_3.4.3-0a5e210c.tar.gz"
+groups = ["dev"]
+metadata = { RemoteHash = "051e7332e3074db826efef9059067721864f9d70adc55bbcae3a72e5ae83913a" }
 
 [[targets.packages]]
 package = "brew"
@@ -1892,15 +2198,18 @@ groups = ["main"]
 metadata = { RemoteHash = "056ce154238c9b5b8d5dcbcb52e1bc51d33870ce08c8a9ca9496478bd59f4653" }
 
 [[targets.packages]]
-package = "cpp11"
-version = "0.5.5"
+package = "magrittr"
+version = "2.0.5"
 binary = true
 platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
 dependencies = []
-sources = ["https://p3m.dev/cran/2026-05-07/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/cpp11_0.5.5.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/cpp11_0.5.5-73034f81.tar.gz"
-groups = ["dev"]
-metadata = { RemoteHash = "72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
+sources = ["https://p3m.dev/cran/2026-04-05/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/magrittr_2.0.5.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/magrittr_2.0.5-0995a92c.tar.gz"
+groups = [
+    "dev",
+    "main",
+]
+metadata = { RemoteHash = "3f5b5b1d4e6d12807a95c50b6c88cb1d8af2c5eb5213f08bfe58f278eca2ed23" }
 
 [[targets.packages]]
 package = "vctrs"
@@ -1915,22 +2224,22 @@ dependencies = [
 ]
 sources = ["https://p3m.dev/cran/2026-12-11/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/vctrs_0.7.4.tar.gz"]
 target = "bin/linux/manylinux_2_28-x86_64/4.6/vctrs_0.7.4-b7bff988.tar.gz"
-groups = ["main"]
-metadata = { RemoteHash = "823f3c0f903b03643aef6fa1d9dcc9f4f9257a205b6c77082eb73b56a2eadea1" }
-
-[[targets.packages]]
-package = "magrittr"
-version = "2.0.5"
-binary = true
-platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
-dependencies = []
-sources = ["https://p3m.dev/cran/2026-04-05/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/magrittr_2.0.5.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/magrittr_2.0.5-0995a92c.tar.gz"
 groups = [
     "dev",
     "main",
 ]
-metadata = { RemoteHash = "3f5b5b1d4e6d12807a95c50b6c88cb1d8af2c5eb5213f08bfe58f278eca2ed23" }
+metadata = { RemoteHash = "823f3c0f903b03643aef6fa1d9dcc9f4f9257a205b6c77082eb73b56a2eadea1" }
+
+[[targets.packages]]
+package = "cpp11"
+version = "0.5.5"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-05-07/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/cpp11_0.5.5.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/cpp11_0.5.5-73034f81.tar.gz"
+groups = ["dev"]
+metadata = { RemoteHash = "72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
 
 [[targets.packages]]
 package = "otel"
@@ -2063,6 +2372,17 @@ groups = ["dev"]
 metadata = { RemoteHash = "8bf048b49b2d17077138fae758bda56bbd53278d9437f2fdeaedf979c90a13c9" }
 
 [[targets.packages]]
+package = "rex"
+version = "1.2.2"
+binary = true
+platform = "x86_64-unknown-linux-gnu-manylinux_2_28"
+dependencies = ["withr"]
+sources = ["https://p3m.dev/cran/2026-03-30/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/rex_1.2.2.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/rex_1.2.2-dc5c9e9d.tar.gz"
+groups = ["dev"]
+metadata = { RemoteHash = "5c6a6f9bc45507038ae528e71a7f6cd69a77c24c2fed86383a34fd5c86c2ee48" }
+
+[[targets.packages]]
 package = "R6"
 version = "2.6.1"
 binary = true
@@ -2123,6 +2443,10 @@ name = "dplyr"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "covr"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "languageserver"
 constraint = "*"
 
@@ -2146,6 +2470,17 @@ groups = ["dev"]
 metadata = { RemoteHash = "5c035e74fd05dfa59b03afe0d5f4c53fbf34144e175e90c53d09c6baedf5debd" }
 
 [[targets.packages]]
+package = "openssl"
+version = "3.0.0"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = ["askpass"]
+sources = ["https://p3m.dev/cran/2026-12-08/bin/windows/contrib/4.6/openssl_3.0.0.zip"]
+target = "bin/windows/4.6/openssl_3.0.0-b8242d0b.zip"
+groups = ["dev"]
+metadata = { RemoteHash = "cd701a92fde12b88fd6e331805dc5287969dbb5309fd665c199030f0091d193b" }
+
+[[targets.packages]]
 package = "stringi"
 version = "1.8.9"
 binary = true
@@ -2155,6 +2490,17 @@ sources = ["https://p3m.dev/cran/2026-08-05/bin/windows/contrib/4.6/stringi_1.8.
 target = "bin/windows/4.6/stringi_1.8.9-226ba057.zip"
 groups = ["dev"]
 metadata = { RemoteHash = "427fcebd281d7ea850becce75e0807576dd394a723a814b2d487419b93275a33" }
+
+[[targets.packages]]
+package = "askpass"
+version = "1.2.1"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = ["sys"]
+sources = ["https://p3m.dev/cran/2024-10-05/bin/windows/contrib/4.6/askpass_1.2.1.zip"]
+target = "bin/windows/4.6/askpass_1.2.1-8ea2713a.zip"
+groups = ["dev"]
+metadata = { RemoteHash = "6c2106a74c44a748f2cea795d9686e27a0058a90debcfd8558b62b06aec0c7dd" }
 
 [[targets.packages]]
 package = "dplyr"
@@ -2226,6 +2572,17 @@ groups = [
 metadata = { RemoteHash = "61841e3e6edba056a88355a3f1d6698ab8d5d9cb3c05f2af0ec5a44ab516f8ee" }
 
 [[targets.packages]]
+package = "curl"
+version = "8.3.0"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-12-12/bin/windows/contrib/4.6/curl_8.3.0.zip"]
+target = "bin/windows/4.6/curl_8.3.0-30d04e59.zip"
+groups = ["dev"]
+metadata = { RemoteHash = "81121c15724458a22a9d8280a826d4924cd56593944d3c74efade76b1bcba149" }
+
+[[targets.packages]]
 package = "jsonlite"
 version = "2.0.0"
 binary = true
@@ -2262,22 +2619,6 @@ groups = ["dev"]
 metadata = { RemoteHash = "7b227f0627709a2073daf960ac612a0b87d03e18f7dd5c1938048ed440ef2e68" }
 
 [[targets.packages]]
-package = "waldo"
-version = "0.6.2"
-binary = true
-platform = "x86_64-w64-mingw32"
-dependencies = [
-    "diffobj",
-    "cli",
-    "glue",
-    "rlang",
-]
-sources = ["https://p3m.dev/cran/2025-07-12/bin/windows/contrib/4.6/waldo_0.6.2.zip"]
-target = "bin/windows/4.6/waldo_0.6.2-8173eaf9.zip"
-groups = ["dev"]
-metadata = { RemoteHash = "b22a746be625eec49736d2a0a18d96c45c14d97e30e42bc81a0740f3194e07fa" }
-
-[[targets.packages]]
 package = "yaml"
 version = "2.3.12"
 binary = true
@@ -2301,6 +2642,22 @@ sources = ["https://p3m.dev/cran/2026-11-20/bin/windows/contrib/4.6/processx_3.1
 target = "bin/windows/4.6/processx_3.10.0-a2908214.zip"
 groups = ["dev"]
 metadata = { RemoteHash = "3c032ceb1233ef7359d30590800b6a8313386ce5753fde29643e595f5a4331d0" }
+
+[[targets.packages]]
+package = "waldo"
+version = "0.6.2"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = [
+    "diffobj",
+    "cli",
+    "glue",
+    "rlang",
+]
+sources = ["https://p3m.dev/cran/2025-07-12/bin/windows/contrib/4.6/waldo_0.6.2.zip"]
+target = "bin/windows/4.6/waldo_0.6.2-8173eaf9.zip"
+groups = ["dev"]
+metadata = { RemoteHash = "b22a746be625eec49736d2a0a18d96c45c14d97e30e42bc81a0740f3194e07fa" }
 
 [[targets.packages]]
 package = "generics"
@@ -2402,6 +2759,28 @@ groups = ["dev"]
 metadata = { RemoteHash = "b0660edab0a839866a0cccd44721c54d497000fd6577a25106a33280318bf579" }
 
 [[targets.packages]]
+package = "covr"
+version = "4.1.0"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = [
+    "withr",
+    "cli",
+    "rlang",
+    "httr2",
+    "sys",
+    "curl",
+    "digest",
+    "jsonlite",
+    "rex",
+    "yaml",
+]
+sources = ["https://p3m.dev/cran/2026-12-02/bin/windows/contrib/4.6/covr_4.1.0.zip"]
+target = "bin/windows/4.6/covr_4.1.0-68d6ae7f.zip"
+groups = ["dev"]
+metadata = { RemoteHash = "5dad4764e395bb01c5eead2584ae29a138fa05286c0af5bfe95b03220da24048" }
+
+[[targets.packages]]
 package = "pkgbuild"
 version = "1.4.8"
 binary = true
@@ -2497,6 +2876,28 @@ groups = ["dev"]
 metadata = { RemoteHash = "e8e1d6460022a9948799602d6b95dc78fbfa318ff6f0627e95c20b7190fc612b" }
 
 [[targets.packages]]
+package = "httr2"
+version = "1.3.0"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = [
+    "openssl",
+    "glue",
+    "curl",
+    "lifecycle",
+    "withr",
+    "cli",
+    "R6",
+    "rlang",
+    "magrittr",
+    "vctrs",
+]
+sources = ["https://p3m.dev/cran/2026-07-14/bin/windows/contrib/4.6/httr2_1.3.0.zip"]
+target = "bin/windows/4.6/httr2_1.3.0-6448916c.zip"
+groups = ["dev"]
+metadata = { RemoteHash = "031990311482479da4bb910369606c73bb2b2456b8b8c1ab877ad8fbb0703c75" }
+
+[[targets.packages]]
 package = "xmlparsedata"
 version = "1.0.5"
 binary = true
@@ -2506,6 +2907,17 @@ sources = ["https://p3m.dev/cran/2021-03-08/bin/windows/contrib/4.6/xmlparsedata
 target = "bin/windows/4.6/xmlparsedata_1.0.5-096b2dbc.zip"
 groups = ["dev"]
 metadata = { RemoteHash = "766034ab5e9728609bd240c9954d23ca0cdb881a98a31b9d3e1c8767c7b7cbb0" }
+
+[[targets.packages]]
+package = "sys"
+version = "3.4.3"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = []
+sources = ["https://p3m.dev/cran/2024-10-05/bin/windows/contrib/4.6/sys_3.4.3.zip"]
+target = "bin/windows/4.6/sys_3.4.3-0a5e210c.zip"
+groups = ["dev"]
+metadata = { RemoteHash = "051e7332e3074db826efef9059067721864f9d70adc55bbcae3a72e5ae83913a" }
 
 [[targets.packages]]
 package = "brew"
@@ -2591,15 +3003,18 @@ groups = ["main"]
 metadata = { RemoteHash = "056ce154238c9b5b8d5dcbcb52e1bc51d33870ce08c8a9ca9496478bd59f4653" }
 
 [[targets.packages]]
-package = "cpp11"
-version = "0.5.5"
+package = "magrittr"
+version = "2.0.5"
 binary = true
 platform = "x86_64-w64-mingw32"
 dependencies = []
-sources = ["https://p3m.dev/cran/2026-05-07/bin/windows/contrib/4.6/cpp11_0.5.5.zip"]
-target = "bin/windows/4.6/cpp11_0.5.5-73034f81.zip"
-groups = ["dev"]
-metadata = { RemoteHash = "72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
+sources = ["https://p3m.dev/cran/2026-04-05/bin/windows/contrib/4.6/magrittr_2.0.5.zip"]
+target = "bin/windows/4.6/magrittr_2.0.5-0995a92c.zip"
+groups = [
+    "dev",
+    "main",
+]
+metadata = { RemoteHash = "3f5b5b1d4e6d12807a95c50b6c88cb1d8af2c5eb5213f08bfe58f278eca2ed23" }
 
 [[targets.packages]]
 package = "vctrs"
@@ -2614,22 +3029,22 @@ dependencies = [
 ]
 sources = ["https://p3m.dev/cran/2026-12-11/bin/windows/contrib/4.6/vctrs_0.7.4.zip"]
 target = "bin/windows/4.6/vctrs_0.7.4-b7bff988.zip"
-groups = ["main"]
-metadata = { RemoteHash = "823f3c0f903b03643aef6fa1d9dcc9f4f9257a205b6c77082eb73b56a2eadea1" }
-
-[[targets.packages]]
-package = "magrittr"
-version = "2.0.5"
-binary = true
-platform = "x86_64-w64-mingw32"
-dependencies = []
-sources = ["https://p3m.dev/cran/2026-04-05/bin/windows/contrib/4.6/magrittr_2.0.5.zip"]
-target = "bin/windows/4.6/magrittr_2.0.5-0995a92c.zip"
 groups = [
     "dev",
     "main",
 ]
-metadata = { RemoteHash = "3f5b5b1d4e6d12807a95c50b6c88cb1d8af2c5eb5213f08bfe58f278eca2ed23" }
+metadata = { RemoteHash = "823f3c0f903b03643aef6fa1d9dcc9f4f9257a205b6c77082eb73b56a2eadea1" }
+
+[[targets.packages]]
+package = "cpp11"
+version = "0.5.5"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-05-07/bin/windows/contrib/4.6/cpp11_0.5.5.zip"]
+target = "bin/windows/4.6/cpp11_0.5.5-73034f81.zip"
+groups = ["dev"]
+metadata = { RemoteHash = "72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
 
 [[targets.packages]]
 package = "otel"
@@ -2760,6 +3175,17 @@ sources = ["https://p3m.dev/cran/2025-11-20/bin/windows/contrib/4.6/digest_0.6.3
 target = "bin/windows/4.6/digest_0.6.39-0e592436.zip"
 groups = ["dev"]
 metadata = { RemoteHash = "8bf048b49b2d17077138fae758bda56bbd53278d9437f2fdeaedf979c90a13c9" }
+
+[[targets.packages]]
+package = "rex"
+version = "1.2.2"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = ["withr"]
+sources = ["https://p3m.dev/cran/2026-03-30/bin/windows/contrib/4.6/rex_1.2.2.zip"]
+target = "bin/windows/4.6/rex_1.2.2-dc5c9e9d.zip"
+groups = ["dev"]
+metadata = { RemoteHash = "5c6a6f9bc45507038ae528e71a7f6cd69a77c24c2fed86383a34fd5c86c2ee48" }
 
 [[targets.packages]]
 package = "R6"

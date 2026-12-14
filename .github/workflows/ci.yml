@@ -64,3 +64,12 @@ jobs:
 
       - name: Run tests with testthat
         run: uvr run scripts/run-tests.R
+
+      - name: Measure test coverage
+        run: uvr run scripts/coverage.R -- cobertura.xml
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v7
+        with:
+          files: cobertura.xml
+          token: ${{ secrets.CODECOV_TOKEN }}
