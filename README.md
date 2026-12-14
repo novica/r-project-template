@@ -35,7 +35,7 @@ way of doing things in the R world, and there is a question mark if they get ado
     1. Update [uvr.toml](https://github.com/novica/r-project-template/blob/main/uvr.toml) with your package name, author, and description, and preferred repository.
     1. Update the package name in [rproj.toml](https://github.com/novica/r-project-template/blob/main/rproj.toml) too, or, if you will only use one tool, delete the other tool's files (see [Using rig instead of uvr](#using-rig-instead-of-uvr)).
     1. Update all references to package_name in:
-        - [scripts/](https://github.com/novica/r-project-template/tree/main/scripts) (`run-tests.R`, `gen-rd.R`)
+        - [scripts/](https://github.com/novica/r-project-template/tree/main/scripts) (`run-tests.R`, `gen-rd.R`, `coverage.R`)
         - [docs/](https://github.com/novica/r-project-template/tree/main/docs) (`_quarto.yml`)
         - [notebooks/demo.qmd](https://github.com/novica/r-project-template/blob/main/notebooks/demo.qmd)
         - [release-please-config.json](https://github.com/novica/r-project-template/blob/main/release-please-config.json)
@@ -46,6 +46,7 @@ way of doing things in the R world, and there is a question mark if they get ado
     1. Clear the `NEWS.md`.
     1. Enable automated releases by permitting GitHub Actions to open PRs (Settings -> Actions -> Workflow permissions) and add an initial commit hash to bootstrap the release-please in [.release-please-manifest.json](https://github.com/novica/r-project-template/blob/main/.release-please-manifest.json).
     1. Enable publishing to GitHub Pages (Settings -> Pages).
+    1. Set up [Codecov](https://about.codecov.io/) for the repository and add its upload token as the `CODECOV_TOKEN` repository secret (Settings -> Secrets and variables -> Actions), or delete the "Upload coverage to Codecov" step from [ci.yml](https://github.com/novica/r-project-template/blob/main/.github/workflows/ci.yml) and the codecov badge.
 
 ## 🚀 Features
 
@@ -147,6 +148,11 @@ with:
 
       - name: Run tests with testthat
         run: rig run scripts/run-tests.R
+
+      - name: Measure test coverage
+        run: rig run scripts/coverage.R -- cobertura.xml
+
+      # ... Codecov upload step unchanged ...
 ```
 
 If you settle on one tool, delete the other's files: `uvr.toml`, `uvr.lock`, `.r-version` and the `.Rprofile`
@@ -197,7 +203,7 @@ Managed by release-please: [conventional commits](https://www.conventionalcommit
 │           ├── __init__.r
 │           ├── helper-module.r
 │           └── test-hello.r
-├── scripts/                       # Helper scripts run via `uvr run` (tests, API reference generation)
+├── scripts/                       # Helper scripts run via `uvr run` (tests, coverage, API reference generation)
 ├── data-raw/                       # Raw data used in the project (if applicable)
 ├── docs/                           # Documentation site (Quarto website, see ADR-004)
 │   ├── _quarto.yml                # Hand-authored Quarto website project
@@ -211,7 +217,7 @@ Managed by release-please: [conventional commits](https://www.conventionalcommit
 │   └── demo.qmd
 ├── .github/
 │   ├── workflows/
-│   │   ├── ci.yml                # Lint / test / build
+│   │   ├── ci.yml                # Format, lint, type check, test, coverage
 │   │   ├── generate-docs.yml     # Generate and deploy docs
 │   │   ├── pr-title.yml          # Conventional Commit PR titles
 │   │   ├── release-please.yml    # Automated releases
