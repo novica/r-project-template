@@ -26,6 +26,10 @@ We checked ry 0.11.0 against this repo: it reported no findings on the current c
 planted in it, ry caught all three: RY040 (character + integer arithmetic), RY010 (unbound variable) and RY060
 (misspelled column, listing the real ones).
 
+> **Update 2026-12-14 (ry 0.16.0):** both box gaps from #1063 are fixed. A misspelled package import
+> (`box::use(dplyr[filtr])`) now reports RY118 and a missing module file (`box::use(./nomodule)`) reports RY131.
+> Calls to unknown functions (`helo("x")`) are still not reported.
+
 > **Update 2026-12-12 (ry 0.15.1):** ry now resolves `box::use()`. The three false positives below are gone, and
 > importing or `$`-accessing a name a local module doesn't export reports RY118. Still not reported: a misspelled
 > package import (`box::use(dplyr[filtr])`), a missing module file (`box::use(./nomodule)`), and calls to unknown

@@ -80,11 +80,11 @@ site structure. ADR-006 covers `uvr` vs `rv` (superseding ADR-003) for R depende
 adding `ry` and running air/jarl/ry at `latest` via local `system` hooks (no pinned `rev`s). ADR-008 covers
 supporting `rig proj` alongside uvr.
 
-**`ry` resolves `box::use()` (checked with ry 0.15.1).** Module objects (`hello$say_hello()`),
+**`ry` resolves `box::use()` (checked with ry 0.16.0).** Module objects (`hello$say_hello()`),
 attached names used as values (`lapply(x, say_hello)`) and data-masked columns after a box package import
-(`box::use(dplyr[filter])`) check cleanly, and importing or `$`-accessing a name a local module doesn't export gives
-RY118. Remaining gaps: a misspelled *package* import (`box::use(dplyr[filtr])`) and a missing module file
-(`box::use(./nomodule)`) are not reported, and ry never flags calls to unknown functions (`helo("x")`). `globals` in
+(`box::use(dplyr[filter])`) check cleanly. Importing or `$`-accessing a name a local module doesn't export, or a
+misspelled *package* import (`box::use(dplyr[filtr])`), gives RY118; a missing module file (`box::use(./nomodule)`)
+gives RY131. Remaining gap: ry never flags calls to unknown functions (`helo("x")`). `globals` in
 `ry.toml` and `# ry: ignore[RY010]` remain for any false positive.
 
 **`uvr` (via `uvr.toml` / `uvr.lock` / `.r-version`) manages both R itself and R dependencies** — installs the
